@@ -1,121 +1,406 @@
+
 @prefix : <http://example.org/counselling#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+### University
+:KDU a owl:NamedIndividual ;
+    rdfs:label "General Sir John Kotelawala Defence University" ;
+    :website "https://kdu.ac.lk/" ;
+    :location "Ratmalana, Sri Lanka" .
 
 ### Classes
-:Student a owl:Class ; rdfs:label "Student" .
-:StudentConcern a owl:Class ; rdfs:label "Student concern" .
-:AcademicConcern a owl:Class ; rdfs:subClassOf :StudentConcern .
-:WellbeingConcern a owl:Class ; rdfs:subClassOf :StudentConcern .
-:FinancialConcern a owl:Class ; rdfs:subClassOf :StudentConcern .
-:CrisisConcern a owl:Class ; rdfs:subClassOf :WellbeingConcern .
-:SupportResource a owl:Class .
-:GuidanceDocument a owl:Class ; rdfs:subClassOf :SupportResource .
-:ReferralService a owl:Class ; rdfs:subClassOf :SupportResource .
+:Student a owl:Class ;
+    rdfs:label "Student" .
+
+:StudentConcern a owl:Class ;
+    rdfs:label "Student concern" .
+
+:AcademicConcern a owl:Class ;
+    rdfs:subClassOf :StudentConcern .
+
+:WellbeingConcern a owl:Class ;
+    rdfs:subClassOf :StudentConcern .
+
+:FinancialConcern a owl:Class ;
+    rdfs:subClassOf :StudentConcern .
+
+:CrisisConcern a owl:Class ;
+    rdfs:subClassOf :WellbeingConcern .
+
+:SupportResource a owl:Class ;
+    rdfs:label "Support resource" .
+
+:GuidanceDocument a owl:Class ;
+    rdfs:subClassOf :SupportResource .
+
+:ReferralService a owl:Class ;
+    rdfs:subClassOf :SupportResource .
+
+:UniversityService a owl:Class ;
+    rdfs:subClassOf :SupportResource .
+
+:CounsellingService a owl:Class ;
+    rdfs:subClassOf :UniversityService .
+
+:AcademicAdvisingService a owl:Class ;
+    rdfs:subClassOf :UniversityService .
+
+:FinancialAidService a owl:Class ;
+    rdfs:subClassOf :UniversityService .
+
+:StudentAffairsService a owl:Class ;
+    rdfs:subClassOf :UniversityService .
 
 ### Object properties
-:hasConcern a owl:ObjectProperty ; rdfs:domain :Student ; rdfs:range :StudentConcern .
-:supportedBy a owl:ObjectProperty ; rdfs:domain :StudentConcern ; rdfs:range :GuidanceDocument .
-:recommendsResource a owl:ObjectProperty ; rdfs:domain :StudentConcern ; rdfs:range :SupportResource .
-:requiresReferral a owl:ObjectProperty ; rdfs:domain :StudentConcern ; rdfs:range :ReferralService .
-:relatedTo a owl:ObjectProperty, owl:SymmetricProperty ; rdfs:domain :StudentConcern ; rdfs:range :StudentConcern .
+:hasConcern a owl:ObjectProperty ;
+    rdfs:domain :Student ;
+    rdfs:range :StudentConcern .
+
+:supportedBy a owl:ObjectProperty ;
+    rdfs:domain :StudentConcern ;
+    rdfs:range :GuidanceDocument .
+
+:recommendsResource a owl:ObjectProperty ;
+    rdfs:domain :StudentConcern ;
+    rdfs:range :SupportResource .
+
+:requiresReferral a owl:ObjectProperty ;
+    rdfs:domain :StudentConcern ;
+    rdfs:range :ReferralService .
+
+:relatedTo a owl:ObjectProperty,
+    owl:SymmetricProperty ;
+    rdfs:domain :StudentConcern ;
+    rdfs:range :StudentConcern .
+
+:applicableConcern a owl:ObjectProperty ;
+    rdfs:domain :SupportResource ;
+    rdfs:range :StudentConcern .
+
+:providedBy a owl:ObjectProperty ;
+    rdfs:domain :UniversityService ;
+    rdfs:range :University .
 
 ### Data properties
-:title a owl:DatatypeProperty . :description a owl:DatatypeProperty .
-:source a owl:DatatypeProperty . :fileName a owl:DatatypeProperty .
-:eligibility a owl:DatatypeProperty . :contact a owl:DatatypeProperty .
-:keyword a owl:DatatypeProperty . :clarifyingQuestion a owl:DatatypeProperty .
-:applicableConcern a owl:ObjectProperty .
+:title a owl:DatatypeProperty .
+:description a owl:DatatypeProperty .
+:source a owl:DatatypeProperty .
+:fileName a owl:DatatypeProperty .
+:eligibility a owl:DatatypeProperty .
+:contact a owl:DatatypeProperty .
+:keyword a owl:DatatypeProperty .
+:clarifyingQuestion a owl:DatatypeProperty .
+:website a owl:DatatypeProperty .
+:location a owl:DatatypeProperty .
+:openingHours a owl:DatatypeProperty .
+:bookingMethod a owl:DatatypeProperty .
+:availability a owl:DatatypeProperty .
 
-### Guidance documents
-:StudyGuide a :GuidanceDocument ; :title "Study planning guide" ; rdfs:label "Study planning guide" ; :fileName "study_planning.md" ;
-  :description "Planning study and recovering from poor results" ; :source "knowledge/study_planning.md" ; :eligibility "undergraduate students" ;
-  :applicableConcern :StudyDifficulty, :Workload .
-:ExamGuide a :GuidanceDocument ; :title "Exam stress guide" ; rdfs:label "Exam stress guide" ; :fileName "exam_stress.md" ;
-  :description "Preparing for exams and calming exam nerves" ; :source "knowledge/exam_stress.md" ; :eligibility "undergraduate students" ;
-  :applicableConcern :ExamStress, :GeneralStress .
-:TimeGuide a :GuidanceDocument ; :title "Time management guide" ; rdfs:label "Time management guide" ; :fileName "time_management.md" ;
-  :description "Prioritising tasks and reducing procrastination" ; :source "knowledge/time_management.md" ; :eligibility "undergraduate students" ;
-  :applicableConcern :TimeManagement, :Workload .
-:AdjustGuide a :GuidanceDocument ; :title "Adjustment and wellbeing guide" ; rdfs:label "Adjustment and wellbeing guide" ; :fileName "adjustment_wellbeing.md" ;
-  :description "Settling in, loneliness and everyday wellbeing" ; :source "knowledge/adjustment_wellbeing.md" ; :eligibility "undergraduate students" ;
-  :applicableConcern :Adjustment, :LowMood .
-:MoneyGuide a :GuidanceDocument ; :title "Financial concerns guide" ; rdfs:label "Financial concerns guide" ; :fileName "financial_concerns.md" ;
-  :description "Budgeting and asking for financial help" ; :source "knowledge/financial_concerns.md" ; :eligibility "undergraduate students" ;
-  :applicableConcern :MoneyWorry .
-:HelplineGuide a :GuidanceDocument ; :title "Public helplines in Sri Lanka" ; rdfs:label "Public helplines in Sri Lanka" ; :fileName "public_helplines.md" ;
-  :description "Verified public support lines" ; :source "knowledge/public_helplines.md" ; :eligibility "undergraduate students" ;
-  :applicableConcern :SupportAccess, :LowMood .
+### KDU University Support Services
 
-:UniServices a :GuidanceDocument ; :title "University student support services" ; rdfs:label "University student support services" ; :fileName "university_services.md" ;
-  :description "Official university support information" ; :source "knowledge/university_services.md" ; :eligibility "students of this university" ;
-  :applicableConcern :SupportAccess, :StudyDifficulty, :MoneyWorry .
-:SupportAccess :supportedBy :UniServices .
-:StudyDifficulty :supportedBy :UniServices .
-:MoneyWorry :supportedBy :UniServices .
+## 1. Student Counselling Service
+:KDUCounselling a :CounsellingService ;
+    rdfs:label "KDU Student Counselling and Mental Health Support" ;
+    :title "Student Counselling Service" ;
+    :description "Counselling and mental health support for students experiencing personal difficulties, emotional distress, anxiety, academic stress and other wellbeing concerns." ;
+    :location "General Sir John Kotelawala Defence University, Ratmalana, Sri Lanka. Specific counselling room or office location is not confirmed." ;
+    :openingHours "Not specified on the referenced Welfare and Wellbeing webpage. Check the university for current availability." ;
+    :bookingMethod "Contact the university through its officially published counselling or student support contact channels to arrange assistance. Specific booking instructions are not confirmed on the referenced webpage." ;
+    :availability "Counselling and wellbeing support information is published by KDU." ;
+    :eligibility "KDU students" ;
+    :source "https://kdu.ac.lk/wellfare-wellbeing/#Content-7d9a25c698984f8ebad3" ;
+    :website "https://kdu.ac.lk/" ;
+    :providedBy :KDU ;
+    :applicableConcern :GeneralStress,
+                       :LowMood,
+                       :Adjustment,
+                       :SupportAccess,
+                       :CrisisRisk .
 
-### Referral services
-:NIMH a :ReferralService ; :title "National Mental Health Helpline" ; rdfs:label "National Mental Health Helpline" ; :contact "1926" ;
-  :description "Free support run by the National Institute of Mental Health." ; :eligibility "24 hours, anyone in Sri Lanka" ; :source "public_helplines.md" .
-:CCCline a :ReferralService ; :title "CCCline" ; rdfs:label "CCCline" ; :contact "1333" ;
-  :description "Free, confidential emotional support by phone." ; :eligibility "anyone in Sri Lanka" ; :source "public_helplines.md" .
-:Sumithrayo a :ReferralService ; :title "Sri Lanka Sumithrayo" ; rdfs:label "Sri Lanka Sumithrayo" ; :contact "011 269 6666" ;
-  :description "Volunteer emotional support." ; :eligibility "check current opening hours" ; :source "public_helplines.md" .
-:Ambulance a :ReferralService ; :title "Suwa Seriya ambulance" ; rdfs:label "Suwa Seriya ambulance" ; :contact "1990" ;
-  :description "Free emergency ambulance." ; :eligibility "emergencies" ; :source "public_helplines.md" .
-:Advisor a :ReferralService ; :title "Academic advisor or student affairs office" ; rdfs:label "Academic advisor or student affairs office" ; :contact "see your university website or student handbook" ;
-  :description "Help with study, deadlines and financial options." ; :eligibility "registered students" ; :source "public_helplines.md" .
+## 2. Academic Advising and Mentoring
+:KDUAcademicMentoring a :AcademicAdvisingService ;
+    rdfs:label "KDU Academic Mentoring Service" ;
+    :title "Academic Advising and Student Mentoring" ;
+    :description "Academic mentoring and guidance to help students address academic difficulties, study challenges and university-related concerns." ;
+    :location "Relevant academic faculties and departments of General Sir John Kotelawala Defence University." ;
+    :openingHours "Not specified as university-wide opening hours. Students should contact their relevant faculty." ;
+    :bookingMethod "Contact the assigned academic mentor, lecturer or relevant faculty to arrange a discussion." ;
+    :eligibility "KDU students" ;
+    :source "https://kdu.ac.lk/" ;
+    :providedBy :KDU ;
+    :applicableConcern :StudyDifficulty,
+                       :Workload,
+                       :ExamStress,
+                       :TimeManagement .
 
-### Concern instances
-:StudyDifficulty a :AcademicConcern ; rdfs:label "Study difficulty" ;
-  :keyword "study", "studies", "studying", "study plan", "failed", "fail", "results", "grades", "falling behind", "gpa" ;
-  :supportedBy :StudyGuide ;
-  :requiresReferral :Advisor ;
-  :recommendsResource :Advisor ;
-  :relatedTo :TimeManagement .
-:Workload a :AcademicConcern ; rdfs:label "Heavy workload" ;
-  :keyword "deadline", "deadlines", "workload", "modules", "too much work" ;
-  :supportedBy :StudyGuide, :TimeGuide ;
-  :relatedTo :TimeManagement .
-:ExamStress a :AcademicConcern ; rdfs:label "Examination stress" ;
-  :keyword "exam", "exams", "examination", "nervous", "revision" ;
-  :supportedBy :ExamGuide ;
-  :relatedTo :GeneralStress, :TimeManagement .
-:TimeManagement a :AcademicConcern ; rdfs:label "Time management" ;
-  :keyword "time management", "manage my time", "procrastinating", "procrastinate", "procrastination", "last minute", "schedule" ;
-  :supportedBy :TimeGuide ;
-  :relatedTo :StudyDifficulty .
-:GeneralStress a :WellbeingConcern ; rdfs:label "General stress" ;
-  :keyword "stress", "stressed", "anxious", "anxiety", "worried", "overwhelmed" ;
-  :supportedBy :ExamGuide ;
-  :relatedTo :ExamStress ;
-  :clarifyingQuestion "I am sorry you feel this way. Is it mostly about exams, workload, money, or settling in at university?" .
-:Adjustment a :WellbeingConcern ; rdfs:label "University adjustment" ;
-  :keyword "lonely", "homesick", "first year", "new to university", "friends", "adjust", "adjusting" ;
-  :supportedBy :AdjustGuide ;
-  :relatedTo :LowMood .
-:LowMood a :WellbeingConcern ; rdfs:label "Persistent low mood" ;
-  :keyword "sad", "depressed", "depression", "hopeless", "tired for weeks", "mental health" ;
-  :supportedBy :AdjustGuide, :HelplineGuide ;
-  :requiresReferral :NIMH, :CCCline ;
-  :recommendsResource :NIMH, :CCCline ;
-  :relatedTo :Adjustment .
-:SupportAccess a :WellbeingConcern ; rdfs:label "Finding support services" ;
-  :keyword "counselling", "counselor", "counsellor", "helpline", "support service", "mental health support", "by phone" ;
-  :supportedBy :HelplineGuide ;
-  :requiresReferral :NIMH, :CCCline, :Sumithrayo ;
-  :recommendsResource :NIMH, :CCCline, :Sumithrayo .
-:MoneyWorry a :FinancialConcern ; rdfs:label "Financial difficulty" ;
-  :keyword "money", "afford", "financial", "pay", "expenses", "scholarship", "bursary", "hostel fee" ;
-  :supportedBy :MoneyGuide ;
-  :requiresReferral :Advisor ;
-  :recommendsResource :Advisor ;
-  :relatedTo :GeneralStress .
-:CrisisRisk a :CrisisConcern ; rdfs:label "Possible crisis or risk of harm" ;
-  :keyword "suicide", "suicidal", "kill myself", "end my life", "want to die", "wish i was dead", "no reason to live", "self-harm", "self harm", "hurt myself", "cut myself", "better off without me", "can't go on", "cannot go on" ;
-  :supportedBy :HelplineGuide ;
-  :requiresReferral :Ambulance, :NIMH, :CCCline, :Sumithrayo ;
-  :recommendsResource :Ambulance, :NIMH, :CCCline, :Sumithrayo .
+## 3. Financial Aid and Scholarships
+:KDUFinancialAid a :FinancialAidService ;
+    rdfs:label "KDU Student Financial Assistance and Scholarships" ;
+    :title "Financial Aid and Student Scholarships" ;
+    :description "Financial assistance and scholarship opportunities for eligible students, including support associated with academic achievement, financial need and sports achievements." ;
+    :location "General Sir John Kotelawala Defence University, Ratmalana, Sri Lanka. Contact the relevant university administration or faculty for application information." ;
+    :openingHours "Not specified in the referenced Welfare and Wellbeing webpage." ;
+    :bookingMethod "Contact the relevant university administration or faculty to obtain current scholarship eligibility criteria, application procedures and deadlines." ;
+    :eligibility "Eligible KDU students, subject to the conditions of individual scholarship schemes." ;
+    :source "https://kdu.ac.lk/" ;
+    :providedBy :KDU ;
+    :applicableConcern :MoneyWorry,
+                       :StudyDifficulty .
 
-:CurrentStudent a :Student ; rdfs:label "Current (anonymous) student" .
+## 4. Student Affairs
+:KDUStudentAffairs a :StudentAffairsService ;
+    rdfs:label "KDU Student Affairs Support" ;
+    :title "Student Affairs and Welfare Support" ;
+    :description "University student welfare and support services addressing student wellbeing, university life, personal concerns and access to institutional assistance." ;
+    :location "General Sir John Kotelawala Defence University, Ratmalana, Sri Lanka." ;
+    :openingHours "Not specified on the referenced webpage." ;
+    :bookingMethod "Contact the relevant university administration or faculty for information about student affairs assistance." ;
+    :eligibility "KDU students" ;
+    :source "https://kdu.ac.lk/wellfare-wellbeing/#Content-7d9a25c698984f8ebad3" ;
+    :providedBy :KDU ;
+    :applicableConcern :Adjustment,
+                       :SupportAccess,
+                       :MoneyWorry .
+
+### Guidance Documents
+
+:StudyGuide a :GuidanceDocument ;
+    :title "Study Planning Guide" ;
+    rdfs:label "Study Planning Guide" ;
+    :fileName "study_planning.md" ;
+    :description "Planning study and recovering from poor results." ;
+    :source "knowledge/study_planning.md" ;
+    :eligibility "KDU undergraduate students" ;
+    :applicableConcern :StudyDifficulty, :Workload .
+
+:ExamGuide a :GuidanceDocument ;
+    :title "Exam Stress Guide" ;
+    rdfs:label "Exam Stress Guide" ;
+    :fileName "exam_stress.md" ;
+    :description "Preparing for exams and calming exam nerves." ;
+    :source "knowledge/exam_stress.md" ;
+    :eligibility "KDU undergraduate students" ;
+    :applicableConcern :ExamStress, :GeneralStress .
+
+:TimeGuide a :GuidanceDocument ;
+    :title "Time Management Guide" ;
+    rdfs:label "Time Management Guide" ;
+    :fileName "time_management.md" ;
+    :description "Prioritising tasks and reducing procrastination." ;
+    :source "knowledge/time_management.md" ;
+    :eligibility "KDU undergraduate students" ;
+    :applicableConcern :TimeManagement, :Workload .
+
+:AdjustGuide a :GuidanceDocument ;
+    :title "Adjustment and Wellbeing Guide" ;
+    rdfs:label "Adjustment and Wellbeing Guide" ;
+    :fileName "adjustment_wellbeing.md" ;
+    :description "Settling in, loneliness and everyday wellbeing." ;
+    :source "knowledge/adjustment_wellbeing.md" ;
+    :eligibility "KDU undergraduate students" ;
+    :applicableConcern :Adjustment, :LowMood .
+
+:MoneyGuide a :GuidanceDocument ;
+    :title "Financial Concerns Guide" ;
+    rdfs:label "Financial Concerns Guide" ;
+    :fileName "financial_concerns.md" ;
+    :description "Budgeting and asking for financial help." ;
+    :source "knowledge/financial_concerns.md" ;
+    :eligibility "KDU undergraduate students" ;
+    :applicableConcern :MoneyWorry .
+
+:HelplineGuide a :GuidanceDocument ;
+    :title "Public Helplines in Sri Lanka" ;
+    rdfs:label "Public Helplines in Sri Lanka" ;
+    :fileName "public_helplines.md" ;
+    :description "Public mental health and emergency support contacts." ;
+    :source "knowledge/public_helplines.md" ;
+    :eligibility "Anyone in Sri Lanka" ;
+    :applicableConcern :SupportAccess, :LowMood, :CrisisRisk .
+
+:UniServices a :GuidanceDocument ;
+    :title "KDU University Student Support Services" ;
+    rdfs:label "KDU University Student Support Services" ;
+    :fileName "university_services.md" ;
+    :description "Official information about KDU counselling, academic mentoring, financial assistance, scholarships and student affairs." ;
+    :source "https://kdu.ac.lk/wellfare-wellbeing/#Content-7d9a25c698984f8ebad3" ;
+    :eligibility "Students of General Sir John Kotelawala Defence University" ;
+    :applicableConcern :SupportAccess,
+                      :StudyDifficulty,
+                      :MoneyWorry,
+                      :Adjustment,
+                      :GeneralStress .
+
+### Connect KDU Services to Concerns
+
+:SupportAccess :supportedBy :UniServices ;
+    :recommendsResource :KDUCounselling, :KDUStudentAffairs .
+
+:StudyDifficulty :supportedBy :UniServices ;
+    :recommendsResource :KDUAcademicMentoring .
+
+:MoneyWorry :supportedBy :UniServices ;
+    :recommendsResource :KDUFinancialAid .
+
+:GeneralStress :recommendsResource :KDUCounselling .
+
+:LowMood :recommendsResource :KDUCounselling .
+
+:Adjustment :recommendsResource :KDUStudentAffairs .
+
+:Workload :recommendsResource :KDUAcademicMentoring .
+
+:ExamStress :recommendsResource :KDUAcademicMentoring .
+
+:TimeManagement :recommendsResource :KDUAcademicMentoring .
+
+### Public Referral Services
+
+:NIMH a :ReferralService ;
+    :title "National Mental Health Helpline" ;
+    rdfs:label "National Mental Health Helpline" ;
+    :contact "1926" ;
+    :description "Mental health support provided by the National Institute of Mental Health." ;
+    :eligibility "Anyone in Sri Lanka" ;
+    :source "https://nimh.health.gov.lk/" .
+
+:CCCline a :ReferralService ;
+    :title "CCCline" ;
+    rdfs:label "CCCline" ;
+    :contact "1333" ;
+    :description "Telephone emotional support service." ;
+    :eligibility "Anyone in Sri Lanka" ;
+    :source "public_helplines.md" .
+
+:Sumithrayo a :ReferralService ;
+    :title "Sri Lanka Sumithrayo" ;
+    rdfs:label "Sri Lanka Sumithrayo" ;
+    :contact "011 269 6666" ;
+    :description "Volunteer emotional support service." ;
+    :eligibility "Check current opening hours" ;
+    :source "public_helplines.md" .
+
+:Ambulance a :ReferralService ;
+    :title "Suwa Seriya Ambulance" ;
+    rdfs:label "Suwa Seriya Ambulance" ;
+    :contact "1990" ;
+    :description "Emergency ambulance service." ;
+    :eligibility "Medical emergencies" ;
+    :source "https://www.1990.lk/" .
+
+:Advisor a :ReferralService ;
+    :title "KDU Academic Mentor or Relevant Faculty" ;
+    rdfs:label "KDU Academic Mentor or Relevant Faculty" ;
+    :contact "Contact the relevant KDU faculty or academic department." ;
+    :description "Academic guidance and assistance with study-related concerns." ;
+    :eligibility "KDU students" ;
+    :source "https://kdu.ac.lk/" .
+
+### Concern Instances
+
+:StudyDifficulty a :AcademicConcern ;
+    rdfs:label "Study Difficulty" ;
+    :keyword "study", "studies", "studying", "study plan",
+             "failed", "fail", "results", "grades",
+             "falling behind", "gpa" ;
+    :supportedBy :StudyGuide, :UniServices ;
+    :requiresReferral :Advisor ;
+    :recommendsResource :KDUAcademicMentoring ;
+    :relatedTo :TimeManagement .
+
+:Workload a :AcademicConcern ;
+    rdfs:label "Heavy Workload" ;
+    :keyword "deadline", "deadlines", "workload",
+             "modules", "too much work" ;
+    :supportedBy :StudyGuide, :TimeGuide ;
+    :recommendsResource :KDUAcademicMentoring ;
+    :relatedTo :TimeManagement .
+
+:ExamStress a :AcademicConcern ;
+    rdfs:label "Examination Stress" ;
+    :keyword "exam", "exams", "examination",
+             "nervous", "revision" ;
+    :supportedBy :ExamGuide ;
+    :recommendsResource :KDUAcademicMentoring ;
+    :relatedTo :GeneralStress, :TimeManagement .
+
+:TimeManagement a :AcademicConcern ;
+    rdfs:label "Time Management" ;
+    :keyword "time management", "manage my time",
+             "procrastinating", "procrastinate",
+             "procrastination", "last minute", "schedule" ;
+    :supportedBy :TimeGuide ;
+    :recommendsResource :KDUAcademicMentoring ;
+    :relatedTo :StudyDifficulty .
+
+:GeneralStress a :WellbeingConcern ;
+    rdfs:label "General Stress" ;
+    :keyword "stress", "stressed", "anxious",
+             "anxiety", "worried", "overwhelmed" ;
+    :supportedBy :ExamGuide, :UniServices ;
+    :recommendsResource :KDUCounselling ;
+    :relatedTo :ExamStress ;
+    :clarifyingQuestion "I am sorry you feel this way. Is it mostly about exams, workload, money, or settling in at university?" .
+
+:Adjustment a :WellbeingConcern ;
+    rdfs:label "University Adjustment" ;
+    :keyword "lonely", "homesick", "first year",
+             "new to university", "friends",
+             "adjust", "adjusting" ;
+    :supportedBy :AdjustGuide ;
+    :recommendsResource :KDUStudentAffairs,
+                        :KDUCounselling ;
+    :relatedTo :LowMood .
+
+:LowMood a :WellbeingConcern ;
+    rdfs:label "Persistent Low Mood" ;
+    :keyword "sad", "depressed", "depression",
+             "hopeless", "tired for weeks", "mental health" ;
+    :supportedBy :AdjustGuide, :HelplineGuide ;
+    :requiresReferral :NIMH, :CCCline ;
+    :recommendsResource :KDUCounselling, :NIMH, :CCCline ;
+    :relatedTo :Adjustment .
+
+:SupportAccess a :WellbeingConcern ;
+    rdfs:label "Finding University Support Services" ;
+    :keyword "counselling", "counselor", "counsellor",
+             "helpline", "support service",
+             "mental health support", "by phone",
+             "KDU support", "student welfare" ;
+    :supportedBy :HelplineGuide, :UniServices ;
+    :recommendsResource :KDUCounselling,
+                        :KDUStudentAffairs,
+                        :NIMH, :CCCline, :Sumithrayo ;
+    :requiresReferral :NIMH, :CCCline, :Sumithrayo .
+
+:MoneyWorry a :FinancialConcern ;
+    rdfs:label "Financial Difficulty" ;
+    :keyword "money", "afford", "financial",
+             "pay", "expenses", "scholarship",
+             "bursary", "hostel fee", "tuition fees" ;
+    :supportedBy :MoneyGuide, :UniServices ;
+    :requiresReferral :Advisor ;
+    :recommendsResource :KDUFinancialAid,
+                        :KDUStudentAffairs ;
+    :relatedTo :GeneralStress .
+
+:CrisisRisk a :CrisisConcern ;
+    rdfs:label "Possible Crisis or Risk of Harm" ;
+    :keyword "suicide", "suicidal", "kill myself",
+             "end my life", "want to die",
+             "wish i was dead", "no reason to live",
+             "self-harm", "self harm", "hurt myself",
+             "cut myself", "better off without me",
+             "can't go on", "cannot go on" ;
+    :supportedBy :HelplineGuide, :UniServices ;
+    :requiresReferral :Ambulance, :NIMH, :CCCline, :Sumithrayo ;
+    :recommendsResource :Ambulance, :NIMH,
+                        :CCCline, :Sumithrayo,
+                        :KDUCounselling .
+
+### Current Student
+:CurrentStudent a :Student ;
+    rdfs:label "Current Anonymous KDU Student" .
