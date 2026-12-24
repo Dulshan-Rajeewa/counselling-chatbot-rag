@@ -181,27 +181,46 @@ except requests.RequestException:
     st.stop()
 
 st.sidebar.markdown("### Your chat")
-st.sidebar.caption("Adjust how responses are prepared. These settings don't change the support topics.")
-use_onto = st.sidebar.toggle("Use knowledge map", value=True)
-details = st.sidebar.toggle("Show answer details", value=True)
+use_onto = st.sidebar.toggle("Use knowledge map", value=True, key="use_ontology")
+details = st.sidebar.toggle("Show answer details", value=True, key="show_answer_details")
+if use_onto:
+    st.sidebar.caption(
+        "On — uses mapped concerns and linked guidance for new messages. "
+        "Previous replies stay as they were; safety checks remain on."
+    )
+else:
+    st.sidebar.caption(
+        "Off — uses general document retrieval for new messages. "
+        "Previous replies stay as they were; safety checks remain on."
+    )
 if st.sidebar.button("Clear chat"):
-    st.session_state.clear()
+    st.session_state["chat"] = []
+    st.session_state["pending"] = ""
 st.session_state.setdefault("chat", [])
 st.session_state.setdefault("pending", "")
 
 
 def show(r):
+    if "knowledge_map_enabled" in r:
+        state = "on" if r["knowledge_map_enabled"] else "off"
+        st.caption(f"Knowledge map {state} for this reply")
     st.markdown(r["answer"])
     if r["referrals"]:
         st.info("**Who can help**\n\n" + "\n\n".join(
             f"**{x['title']}**: {x['contact']}. {x['description']} ({x['eligibility']})"
             for x in r["referrals"]))
-    if r["sources"]:
+    if r["sources"] or r["facts"]:
         with st.expander("Sources used"):
             for i, s in enumerate(r["sources"], 1):
                 st.markdown(f"**[{i}] {s['title']}** · {s['type']} · similarity {s['similarity']} · "
                             f"score {s['score']}  \n{s['source']}")
                 st.caption(s["text"])
+            if r["facts"]:
+                reference = len(r["sources"]) + 1
+                st.markdown(
+                    f"**[{reference}] Counselling ontology** · `ontology/counselling.ttl`"
+                )
+                st.caption("; ".join(r["facts"]))
     if details:
         with st.expander("How this answer was made"):
             st.write({"mode": r["mode"], "ontology concepts": r["concerns"],
@@ -229,6 +248,7 @@ if q := st.chat_input("What would you like support with today?"):
         except requests.RequestException as e:
             st.error(f"Ollama error: {e}")
             st.stop()
+        r["knowledge_map_enabled"] = use_onto
         st.session_state.pending = q if r["mode"] == "clarify" else ""
         st.session_state.chat.append(("assistant", r))
         show(r)

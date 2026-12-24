@@ -30,6 +30,3 @@ macOS/Linux: activate with `source .venv/bin/activate`.
 
 ## Settings
 See config.py. Put university facts in knowledge/university_services.md (files containing "[FILL" are not indexed).
-
-## Acknowledgements
-Developed with help from AI tools (Claude and GitHub Copilot). Libraries: Ollama, RDFLib, NumPy, Streamlit, Requests.

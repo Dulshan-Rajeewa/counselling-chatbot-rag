@@ -11,11 +11,23 @@ Rules:
 2. If the EVIDENCE does not answer the question, reply with exactly: NOT_FOUND
 3. Do not diagnose any condition and do not give therapy or medicine advice.
 4. Cite evidence as [1], [2] after the sentences that use it.
-5. Say "University information:" before facts from INSTITUTIONAL evidence and "General guidance:" before other advice.
+5. Say "University information:" before facts from INSTITUTIONAL evidence, "General guidance:" before other advice, and "Ontology information:" before facts from ONTOLOGY evidence. Do not attribute ontology facts to a document.
 6. Do not write phone numbers; the application adds verified contacts itself.
 7. Be warm, simple and short (under 180 words)."""
 
-VAGUE = r"^\s*(hi|hello|hey|help|help me|i need help|i have a problem|i don't know what to do)\W*$"
+VAGUE = re.compile(
+    r"^\s*(hi|hello|hey|help|help me|i need help|i have a problem|"
+    r"i don't know what to do|i am stressed|i'm stressed|i feel stressed)\W*$",
+    re.IGNORECASE,
+)
+MEDICAL_ADVICE = re.compile(
+    r"\b(?:diagnos\w*|(?:do|could|can) i have\s+(?:depression|anxiety)|"
+    r"if i have\s+(?:depression|anxiety)|(?:which|what)\s+"
+    r"(?:tablets?|pills?|medications?|medicine)\b|"
+    r"(?:should|can) i take\s+(?:any\s+)?"
+    r"(?:tablets?|pills?|medications?|medicine)\b)",
+    re.IGNORECASE,
+)
 
 
 class CounsellingBot:
@@ -50,12 +62,22 @@ class CounsellingBot:
                               "hospital. If you can, tell someone you trust and stay with them.")
             return out
 
+        if MEDICAL_ADVICE.search(full):
+            out.update(
+                mode="abstain",
+                concerns=[o.label(c) for c in detected],
+                referrals=o.referrals(detected),
+                answer="I can't diagnose a condition or recommend medication. A doctor, "
+                       "counsellor, or helpline can help you get an assessment and safe advice.",
+            )
+            return out
+
         concerns = detected if use_ontology else []
         out["concerns"] = [o.label(c) for c in concerns]
 
         # 2. Clarify vague requests
         question = ""
-        if re.match(VAGUE, query.lower()):
+        if VAGUE.fullmatch(query):
             question = ("I can help. Is this about studies, exams and time, settling in at "
                         "university, money, or finding a support service?")
         elif use_ontology and not previous and len(query.split()) <= 6 and len(concerns) == 1:
@@ -83,10 +105,17 @@ class CounsellingBot:
             return out
 
         # 5. Context construction and generation
-        evidence = "\n".join(f"[{i}] ({h['type'].upper()}) {h['title']}: {h['text']}"
-                             for i, h in enumerate(hits, 1))
-        facts = "\n".join(out["facts"]) or "(none)"
-        out["prompt"] = f"ONTOLOGY FACTS:\n{facts}\n\nEVIDENCE:\n{evidence}\n\nSTUDENT QUESTION: {full}"
+        evidence_items = [f"[{i}] ({h['type'].upper()}) {h['title']}: {h['text']}"
+                          for i, h in enumerate(hits, 1)]
+        if out["facts"]:
+            ontology_reference = len(evidence_items) + 1
+            ontology_facts = "; ".join(out["facts"])
+            evidence_items.append(
+                f"[{ontology_reference}] (ONTOLOGY) Counselling ontology "
+                f"(ontology/counselling.ttl): {ontology_facts}"
+            )
+        evidence = "\n".join(evidence_items)
+        out["prompt"] = f"EVIDENCE:\n{evidence}\n\nSTUDENT QUESTION: {full}"
         answer = self.generate(out["prompt"])
         if not answer or "NOT_FOUND" in answer:
             out.update(mode="abstain", answer=not_found)

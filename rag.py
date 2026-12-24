@@ -1,5 +1,6 @@
 """Document loading, chunking, embeddings, vector index and retrieval."""
 import hashlib, json
+import re
 from pathlib import Path
 import numpy as np
 import requests
@@ -8,6 +9,22 @@ import config
 ROOT = Path(__file__).parent
 KB_DIR = ROOT / "knowledge"
 INDEX = ROOT / "results" / "index.json"
+LEXICAL_BOOST = 0.18
+STOP_WORDS = {
+    "a", "an", "and", "are", "as", "at", "be", "been", "but", "by", "can",
+    "could", "do", "does", "for", "from", "have", "how", "i", "if", "in",
+    "is", "it", "me", "my", "of", "on", "or", "should", "the", "this", "to",
+    "was", "what", "when", "where", "which", "who", "why", "with", "would",
+}
+
+
+def _lexical_overlap(query, text):
+    query_terms = {term for term in re.findall(r"[a-z0-9]+", query.lower())
+                   if term not in STOP_WORDS}
+    if not query_terms:
+        return 0.0
+    document_terms = set(re.findall(r"[a-z0-9]+", text.lower()))
+    return len(query_terms & document_terms) / len(query_terms)
 
 
 def load_documents():
@@ -66,7 +83,9 @@ class VectorIndex:
         q = embed(texts)
         raw = self.vectors @ q[0]
         sim = self.vectors @ q[-1]
-        final = [s + (config.ONTOLOGY_BOOST if c["file"] in boost_files else 0)
+        final = [s + LEXICAL_BOOST * _lexical_overlap(
+                     query, f"{c['title']} {c['text']}")
+                 + (config.ONTOLOGY_BOOST if c["file"] in boost_files else 0)
                  for s, c in zip(sim, self.chunks)]
         order = np.argsort(final)[::-1][:config.TOP_K]
         hits = [self.chunks[i] | {"similarity": round(float(sim[i]), 3),
