@@ -1,6 +1,7 @@
 Title: University student support services
 Type: institutional
-Source: [FILL: official web page address and date you checked it]
+Source: General Sir John Kotelawala Defence University (KDU), official website – Student Services and Facilities (https://kdu.ac.lk/facilities-for-students/), KDU Sustainability Reports on Counselling and Mentoring (https://units.kdu.ac.lk/sustainable-development-goals/contributions-view/2023/good-health-and-well-being and https://units.kdu.ac.lk/sustainable-development-goals/contributions-view/2022/reduced-inequalities), and Faculty of Management, Social Sciences and Humanities student handbook (https://fmsh.kdu.ac.lk/wp-content/uploads/2024/06/BA-in-TESOL.pdf). Accessed: 28 December 2026.
+
 ---
 ## Student counselling service
 Service name: KDU Counselling Service / KDU Helpline.

@@ -233,7 +233,10 @@ def show(r):
 
 for role, item in st.session_state.chat:
     with st.chat_message(role):
-        st.markdown(item) if role == "user" else show(item)
+        if role == "user":
+            st.markdown(item)
+        else:
+            show(item)
 
 if not st.session_state.chat:
     st.caption("No need to phrase it perfectly. A few words about what’s on your mind is enough.")

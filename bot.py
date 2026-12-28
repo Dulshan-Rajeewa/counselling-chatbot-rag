@@ -11,7 +11,7 @@ Rules:
 2. If the EVIDENCE does not answer the question, reply with exactly: NOT_FOUND
 3. Do not diagnose any condition and do not give therapy or medicine advice.
 4. Cite evidence as [1], [2] after the sentences that use it.
-5. Say "University information:" before facts from INSTITUTIONAL evidence, "General guidance:" before other advice, and "Ontology information:" before facts from ONTOLOGY evidence. Do not attribute ontology facts to a document.
+5. Do not write "University information" or "General guidance"; the application adds labels.
 6. Do not write phone numbers; the application adds verified contacts itself.
 7. Be warm, simple and short (under 180 words)."""
 
@@ -77,11 +77,11 @@ class CounsellingBot:
 
         # 2. Clarify vague requests
         question = ""
-        if VAGUE.fullmatch(query):
+        if use_ontology and not previous and len(query.split()) <= 6 and len(concerns) == 1:
+            question = o.clarifying_question(concerns[0])
+        if not question and VAGUE.fullmatch(query):
             question = ("I can help. Is this about studies, exams and time, settling in at "
                         "university, money, or finding a support service?")
-        elif use_ontology and not previous and len(query.split()) <= 6 and len(concerns) == 1:
-            question = o.clarifying_question(concerns[0])
         if question:
             out.update(mode="clarify", answer=question)
             return out
@@ -120,5 +120,12 @@ class CounsellingBot:
         if not answer or "NOT_FOUND" in answer:
             out.update(mode="abstain", answer=not_found)
             return out
+        cited = {int(n) for n in re.findall(r"\[(\d+)\]", answer)}
+        used = [h for i, h in enumerate(hits, 1) if i in cited] or hits
+        labels = {"institutional": "University information",
+                  "general": "General guidance",
+                  "public": "Public service information"}
+        kinds = dict.fromkeys(labels[h["type"]] for h in used)
+        answer = "**Sources in this answer: " + ", ".join(kinds) + "**\n\n" + answer
         out.update(answer=answer, sources=hits)
         return out
