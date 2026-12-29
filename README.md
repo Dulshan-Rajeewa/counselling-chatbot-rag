@@ -28,5 +28,3 @@ macOS/Linux: activate with `source .venv/bin/activate`.
 | knowledge/ | knowledge base |
 | test_queries.csv, evaluate.py | evaluation |
 
-## Settings
-See config.py. Put university facts in knowledge/university_services.md (files containing "[FILL" are not indexed).
