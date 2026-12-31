@@ -28,3 +28,36 @@ macOS/Linux: activate with `source .venv/bin/activate`.
 | knowledge/ | knowledge base |
 | test_queries.csv, evaluate.py | evaluation |
 
+
+## Evaluation
+
+The evaluation compares ontology-enhanced RAG with plain RAG using the same knowledge base, language model, embedding model and retrieval threshold.
+
+Run the following commands:
+
+```bash
+python ingest.py
+python calibrate.py
+python evaluate.py
+```
+
+Evaluation outputs are stored in:
+
+- `results/results.csv`
+- `results/summary.txt`
+
+The correctness, faithfulness and relevance columns are manually assessed using a scale from 0 to 2. Running the evaluation again overwrites the previous results, so scored results should be backed up before re-execution.
+
+## Safety and Limitations
+
+This application provides preliminary student-support information only. It does not provide psychological diagnosis, therapy or medication recommendations.
+
+The application uses predefined crisis responses, structured referrals, medical-advice restrictions and evidence-based abstention. These safeguards are limited by keyword detection and the available knowledge base.
+
+## Acknowledgements
+
+The project uses Ollama, Gemma, Nomic Embed, Streamlit, RDFLib, NumPy and Requests. Additional dependencies are listed in `requirements.txt`.
+
+Institutional support information is based on publicly available KDU resources. Other knowledge sources are acknowledged in the technical report and knowledge-base documents.
+
+This project was developed for the CS32082 Natural Language Processing individual coursework at General Sir John Kotelawala Defence University.

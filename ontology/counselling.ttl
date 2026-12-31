@@ -107,11 +107,11 @@
     :title "Student Counselling Service" ;
     :description "Counselling and mental health support for students experiencing personal difficulties, emotional distress, anxiety, academic stress and other wellbeing concerns." ;
     :location "General Sir John Kotelawala Defence University, Ratmalana, Sri Lanka. Specific counselling room or office location is not confirmed." ;
-    :openingHours "Not specified on the referenced Welfare and Wellbeing webpage. Check the university for current availability." ;
+    :openingHours "Mobile counselling helpline: 24 hours a day, 7 days a week. Individual appointment hours should be confirmed with KDU." ;
     :bookingMethod "Contact the university through its officially published counselling or student support contact channels to arrange assistance. Specific booking instructions are not confirmed on the referenced webpage." ;
-    :availability "Counselling and wellbeing support information is published by KDU." ;
+    :availability "24/7 mobile counselling support for KDU students." ;
     :eligibility "KDU students" ;
-    :source "https://kdu.ac.lk/wellfare-wellbeing/#Content-7d9a25c698984f8ebad3" ;
+    :source "https://fot.kdu.ac.lk/index.php" ;
     :website "https://kdu.ac.lk/" ;
     :providedBy :KDU ;
     :applicableConcern :GeneralStress,
